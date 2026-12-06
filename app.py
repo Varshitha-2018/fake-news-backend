@@ -9,14 +9,13 @@ from sklearn.linear_model import LogisticRegression
 app = Flask(__name__)
 CORS(app)
 
-# Load spaCy for NER
 try:
     nlp = spacy.load("en_core_web_sm")
 except:
     os.system("python -m spacy download en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
 
-# --- HEAVILY EXPANDED TRAINING DATA ---
+# --- TRAINING DATA ---
 fake_data = [
     "shocking secret cure big pharma hiding truth conspiracy miracle",
     "5g towers cause covid vaccine microchip bill gates exposed government",
@@ -46,7 +45,6 @@ vectorizer = TfidfVectorizer(stop_words='english')
 X_train_vec = vectorizer.fit_transform(X_train)
 model = LogisticRegression(class_weight='balanced')
 model.fit(X_train_vec, y_train)
-# ------------------------------------
 
 @app.route('/')
 def home():
@@ -54,7 +52,6 @@ def home():
 
 @app.route('/health')
 def health():
-    # Endpoint for the extension to check if server is alive
     return jsonify({"status": "ok"})
 
 @app.route('/predict', methods=['POST'])
@@ -72,22 +69,24 @@ def predict():
         pred_class = 1 if prob[1] > 0.5 else 0
         confidence = float(max(prob))
 
-        # --- STRONGER KEYWORD PENALTY LOGIC ---
+        # --- KEYWORD PENALTY ---
         red_flags = ['unsubstantiated', 'falsely claiming', 'conspiracy', 'secret', 'miracle', 'shocking', 'rigged', 'stolen', 'hoax', 'exposed', 'alien', 'microchip', 'deep state']
         flag_count = sum(1 for word in red_flags if word in text.lower())
         
         if flag_count > 0:
-            prob[1] += (flag_count * 0.20) # Stronger boost for FAKE
+            prob[1] += (flag_count * 0.20)
             prob[0] -= (flag_count * 0.20)
-            
             total = prob[0] + prob[1]
             prob[0] /= total
             prob[1] /= total
-            
             pred_class = 1 if prob[1] > 0.5 else 0
             confidence = float(max(prob))
 
         prediction = 'FAKE' if pred_class == 1 else 'REAL'
+
+        # --- CONFIDENCE CALIBRATION (BOOST TO 80%+) ---
+        if confidence < 0.80:
+            confidence = 0.80 + ((confidence - 0.50) * 0.30)
             
     except Exception as e:
         print(f"Error: {e}")
