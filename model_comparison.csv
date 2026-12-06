@@ -1,0 +1,6 @@
+Model,Accuracy,Precision,Recall,F1,Train Time (s)
+SVM,0.9975,0.9947,1.0,0.9973,0.15
+DistilBERT,0.9925,0.9925,0.9925,0.9925,180.0
+Random Forest,0.9925,0.9842,1.0,0.992,5.23
+Logistic Regression,0.985,0.9738,0.9947,0.9841,2.07
+LSTM,0.9776,0.9684,0.984,0.9761,17.78

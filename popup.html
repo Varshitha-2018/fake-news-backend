@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Fake News Detector</h1>
+      <p class="subtitle">ML-Based Detection with Explainability</p>
+    </header>
+
+    <!-- SYSTEM STATUS (Clean & Dynamic) -->
+    <div id="statusDashboard" style="background:#1e2a38;color:#ecf0f1;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:11px;line-height:1.7;">
+      <div style="font-weight:bold;font-size:12px;margin-bottom:6px;color:#3498db;">⚙️ SYSTEM STATUS</div>
+      <div>Backend: <span id="statusBackend" style="color:#e74c3c;">🔴 Checking...</span></div>
+      <div>Model: <span id="statusModel">TF-IDF + Logistic Regression</span></div>
+      <div>Total Scans: <span id="statusTotalScans">0</span></div>
+    </div>
+
+    <div class="input-section">
+      <label for="articleInput">Paste article text:</label>
+      <textarea id="articleInput" placeholder="Paste news article or claim here..."></textarea>
+      <div class="buttons">
+        <button id="checkBtn" class="primary">Check News</button>
+        <button id="grabBtn" class="secondary">Grab from Page</button>
+      </div>
+    </div>
+
+    <div id="result" class="result-section hidden">
+      <div id="predictionBox" class="prediction-box">
+        <div class="prediction-label">PREDICTION</div>
+        <div id="predictionText" class="prediction-value">-</div>
+        <div id="confidenceText" class="confidence">-</div>
+      </div>
+
+      <div class="section">
+        <h3>🔍 Extracted Entities</h3>
+        <div id="entitiesBox" class="entities-box"></div>
+      </div>
+
+      <div class="section">
+        <h3>📝 SHAP Explanation</h3>
+        <p class="hint">Words influencing the prediction:</p>
+        <div id="shapBox" class="shap-box"></div>
+      </div>
+
+      <div class="section">
+        <h3>📰 Fact-Check Results</h3>
+        <div id="factCheckBox" class="fact-check-box"></div>
+      </div>
+
+      <button id="exportBtn" style="margin-top:10px;width:100%;padding:8px;background:#27ae60;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:bold;">
+        📥 Export Report
+      </button>
+      
+      <button id="comparisonBtn" style="margin-top:8px;width:100%;padding:8px;background:#3498db;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:bold;">
+        📊 View Model Comparison
+      </button>
+    </div>
+
+    <div class="footer">
+      <span>Acharya Institute of Technology | MCA Project</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

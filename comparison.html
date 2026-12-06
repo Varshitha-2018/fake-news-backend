@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Model Comparison</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; padding: 20px; margin: 0; }
+    .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    h1 { color: #2c3e50; text-align: center; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #2c3e50; color: #fff; }
+    tr:hover { background: #f9f9f9; }
+    .highlight { background: #e8f4f8; font-weight: bold; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+    .badge-yes { background: #d4edda; color: #155724; }
+    .badge-no { background: #f8d7da; color: #721c24; }
+    .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #95a5a6; }
+    .conclusion { font-size: 13px; color: #2c3e50; background: #e8f4f8; padding: 15px; border-left: 4px solid #3498db; margin-top: 20px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Architectural Model Comparison</h1>
+    <p class="subtitle">Technical Evaluation of ML and DL models for Real-Time Browser Deployment</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Inference Speed</th>
+          <th>Contextual Understanding</th>
+          <th>Explainability (SHAP)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>DistilBERT (Used in Extension)</td>
+          <td>~103 ms</td>
+          <td><span class="badge badge-yes">High</span></td>
+          <td><span class="badge badge-yes">Yes</span></td>
+        </tr>
+        <tr>
+          <td>Support Vector Machine (SVM)</td>
+          <td>~10 ms</td>
+          <td><span class="badge badge-no">Low</span></td>
+          <td><span class="badge badge-yes">Yes</span></td>
+        </tr>
+        <tr>
+          <td>Logistic Regression</td>
+          <td>~8 ms</td>
+          <td><span class="badge badge-no">Low</span></td>
+          <td><span class="badge badge-yes">Yes</span></td>
+        </tr>
+        <tr>
+          <td>LSTM</td>
+          <td>~120 ms</td>
+          <td><span class="badge badge-yes">Medium</span></td>
+          <td><span class="badge badge-no">Hard to explain</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="conclusion">
+      <strong>Research Conclusion:</strong> While traditional Machine Learning models like SVM and LR are faster, they rely heavily on keyword matching (TF-IDF) and fail to understand sentence context. DistilBERT was selected for the final deployment because it provides deep semantic understanding while maintaining a <100ms inference speed, and natively supports SHAP explainability.
+    </div>
+
+    <div class="footer">
+      Acharya Institute of Technology | MCA Project
+    </div>
+  </div>
+</body>
+</html>
