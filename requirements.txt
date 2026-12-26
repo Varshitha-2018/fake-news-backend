@@ -1,5 +1,8 @@
 flask
 flask-cors
-gunicorn
-spacy
 scikit-learn
+joblib
+numpy
+shap
+spacy
+requests
